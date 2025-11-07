@@ -1,0 +1,31 @@
+[
+  {
+    "id": "sale_001",
+    "date": "2024-01-15T10:30:00.000Z",
+    "items": [
+      {
+        "productId": "prod_001",
+        "name": "Basmati Rice",
+        "sku": "RICE_BAS_1KG",
+        "price": 89.99,
+        "quantity": 2,
+        "discount": 0,
+        "total": 179.98
+      },
+      {
+        "productId": "prod_003",
+        "name": "Amul Taaza Milk",
+        "sku": "MILK_AMUL_1L",
+        "price": 58.00,
+        "quantity": 1,
+        "discount": 0,
+        "total": 58.00
+      }
+    ],
+    "subtotal": 237.98,
+    "discount": 0,
+    "tax": 11.90,
+    "total": 249.88,
+    "paymentMethod": "cash"
+  }
+]

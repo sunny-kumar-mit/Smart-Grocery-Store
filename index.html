@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Grocery Store - Billing & Inventory System</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img/placeholder.png">
+    
+    <style>
+    
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">Smart Grocery Store</div>
+        <div class="loading-tagline">Your Complete Store Management Solution</div>
+        
+        <div class="loading-animation">
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+        </div>
+        
+        <div class="loading-progress">
+            <div class="loading-progress-bar"></div>
+        </div>
+        
+        <div class="loading-features">
+            <div class="feature-item">
+                <div class="feature-icon">📦</div>
+                <div class="feature-text">Inventory Management</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <div class="feature-text">POS Billing</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">Analytics Dashboard</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🔄</div>
+                <div class="feature-text">Restock Management</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (initially hidden) -->
+    <div class="main-content" id="mainContent">
+        <!-- Header/Navigation -->
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">Smart Grocery Store</h1>
+                <nav class="nav">
+                    <a href="#dashboard" class="nav-link active" data-page="dashboard">Dashboard</a>
+                    <a href="#inventory" class="nav-link" data-page="inventory">Inventory</a>
+                    <a href="#billing" class="nav-link" data-page="billing">Billing</a>
+                    <a href="#restock" class="nav-link" data-page="restock">Restock</a>
+                    <a href="#settings" class="nav-link" data-page="settings">Settings</a>
+                </nav>
+                <div class="header-actions">
+                    <div id="live-clock" class="live-clock">
+                        <div class="time" id="current-time">00:00:00</div>
+                        <div class="date" id="current-date">Loading...</div>
+                    </div>
+                    <button id="resetData" class="btn btn-secondary" title="Reset to sample data">Reset Data</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main">
+            <div class="container">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <h2>Dashboard Overview</h2>
+                    <div class="dashboard-grid">
+                        <!-- Stats Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card animated-card">
+                                <div class="stat-icon">💰</div>
+                                <h3>Today's Sales</h3>
+                                <div class="stat-value" id="today-sales">₹0.00</div>
+                                <div class="stat-change positive">
+                                    <span class="change-arrow">↑</span>
+                                    <span class="change-value">12% from yesterday</span>
+                                </div>
+                            </div>
+                            <div class="stat-card animated-card">
+                                <div class="stat-icon">🧾</div>
+                                <h3>Transactions</h3>
+                                <div class="stat-value" id="today-transactions">0</div>
+                                <div class="stat-change positive">
+                                    <span class="change-arrow">↑</span>
+                                    <span class="change-value">8% from yesterday</span>
+                                </div>
+                            </div>
+                            <div class="stat-card animated-card">
+                                <div class="stat-icon">📦</div>
+                                <h3>Low Stock Items</h3>
+                                <div class="stat-value" id="low-stock-count">0</div>
+                                <div class="stat-change negative">
+                                    <span class="change-arrow">↓</span>
+                                    <span class="change-value">Need attention</span>
+                                </div>
+                            </div>
+                            <div class="stat-card animated-card">
+                                <div class="stat-icon">📊</div>
+                                <h3>Total Products</h3>
+                                <div class="stat-value" id="total-products">0</div>
+                                <div class="stat-change neutral">
+                                    <span class="change-arrow">→</span>
+                                    <span class="change-value">All categories</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Charts Section -->
+                        <div class="charts-grid">
+                            <div class="chart-card animated-card">
+                                <h3>Sales Last 7 Days</h3>
+                                <canvas id="sales-chart" width="400" height="200"></canvas>
+                            </div>
+                            <div class="chart-card animated-card">
+                                <h3>Stock Distribution</h3>
+                                <canvas id="stock-chart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Dashboard Content -->
+                        <div class="dashboard-content-grid">
+                            <div class="top-products animated-card">
+                                <h3>Top 5 Selling Products</h3>
+                                <div id="top-products-list" class="top-list">
+                                    <!-- Top products will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="recent-activity animated-card">
+                                <h3>Recent Activity</h3>
+                                <div id="recent-activity-list" class="activity-list">
+                                    <!-- Recent activity will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="quick-actions animated-card">
+                                <h3>Quick Actions</h3>
+                                <div class="action-buttons">
+                                    <button class="action-btn" onclick="window.ui.showPage('billing')">
+                                        <span class="action-icon">💸</span>
+                                        <span>New Sale</span>
+                                    </button>
+                                    <button class="action-btn" onclick="window.ui.showNewProductModal()">
+                                        <span class="action-icon">➕</span>
+                                        <span>Add Product</span>
+                                    </button>
+                                    <button class="action-btn" onclick="window.ui.showPage('restock')">
+                                        <span class="action-icon">📥</span>
+                                        <span>Restock</span>
+                                    </button>
+                                    <button class="action-btn" onclick="window.ui.showPage('inventory')">
+                                        <span class="action-icon">📋</span>
+                                        <span>View Inventory</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Page -->
+                <div id="inventory-page" class="page">
+                    <div class="page-header">
+                        <h2>Inventory Management</h2>
+                        <div class="page-actions">
+                            <button id="new-product-btn" class="btn btn-primary" title="New Product (N)">New Product</button>
+                            <input type="text" id="inventory-search" placeholder="Search products..." class="search-input">
+                            <select id="category-filter" class="filter-select">
+                                <option value="">All Categories</option>
+                            </select>
+                            <select id="sort-by" class="filter-select">
+                                <option value="name">Sort by Name</option>
+                                <option value="price">Sort by Price</option>
+                                <option value="stock">Sort by Stock</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Low Stock Alert Banner -->
+                    <div id="low-stock-alert" class="alert alert-warning" style="display: none;">
+                        <span id="low-stock-message"></span>
+                        <button id="go-to-restock" class="btn btn-sm btn-outline">Restock Now</button>
+                    </div>
+                    
+                    <div class="inventory-grid" id="inventory-grid">
+                        <!-- Products will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Billing Page -->
+                <div id="billing-page" class="page">
+                    <div class="page-header">
+                        <h2>Point of Sale</h2>
+                        <div class="page-actions">
+                            <input type="text" id="product-search" placeholder="Search by SKU or name..." class="search-input">
+                            <button id="clear-cart" class="btn btn-secondary">Clear Cart</button>
+                        </div>
+                    </div>
+                    
+                    <div class="billing-layout">
+                        <div class="product-selector">
+                            <div class="products-grid" id="products-grid">
+                                <!-- Products for billing will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="cart-section">
+                            <div class="cart-header">
+                                <h3>Current Bill</h3>
+                                <div class="cart-actions">
+                                    <button id="apply-discount" class="btn btn-sm btn-outline">Add Discount</button>
+                                </div>
+                            </div>
+                            
+                            <div class="cart-items" id="cart-items">
+                                <!-- Cart items will be populated here -->
+                            </div>
+                            
+                            <div class="cart-summary">
+                                <div class="summary-line">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">₹0.00</span>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Discount:</span>
+                                    <span id="discount-total">₹0.00</span>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Tax (<span id="tax-percent">5</span>%):</span>
+                                    <span id="tax-amount">₹0.00</span>
+                                </div>
+                                <div class="summary-line total">
+                                    <span>Total:</span>
+                                    <span id="grand-total">₹0.00</span>
+                                </div>
+                                
+                                <div class="cart-actions-full">
+                                    <button id="finalize-sale" class="btn btn-primary btn-lg">Complete Sale</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restock Page -->
+                <div id="restock-page" class="page">
+                    <div class="page-header">
+                        <h2>Restock Management</h2>
+                        <button id="new-restock-btn" class="btn btn-primary">New Restock Order</button>
+                    </div>
+                    
+                    <div class="restock-layout">
+                        <div class="low-stock-section">
+                            <h3>Low Stock Items</h3>
+                            <div id="low-stock-items" class="low-stock-list">
+                                <!-- Low stock items will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="restock-history">
+                            <h3>Recent Restock Orders</h3>
+                            <div id="restock-orders" class="orders-list">
+                                <!-- Restock orders will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings-page" class="page">
+                    <h2>Store Settings</h2>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label for="tax-percent-input">Tax Percentage</label>
+                            <input type="number" id="tax-percent-input" step="0.1" min="0" max="50" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="currency-select">Currency</label>
+                            <select id="currency-select" class="form-input">
+                                <option value="INR">Indian Rupee (₹)</option>
+                                <option value="USD">US Dollar ($)</option>
+                                <option value="EUR">Euro (€)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="receipt-header-input">Receipt Header</label>
+                            <input type="text" id="receipt-header-input" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="low-stock-sound">
+                                <span>Enable Low Stock Sound Alert</span>
+                            </label>
+                        </div>
+                        <button id="save-settings" class="btn btn-primary">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal Overlay -->
+        <div id="modal-overlay" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <!-- Modal content will be injected here -->
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="assets/js/dataLayer.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/inventory.js"></script>
+    <script src="assets/js/billing.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/restock.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        // Enhanced Dashboard JavaScript
+        class EnhancedDashboard {
+            constructor() {
+                this.clockInterval = null;
+            }
+
+            /**
+             * Initialize enhanced dashboard features
+             */
+            init() {
+                this.startLiveClock();
+                this.initializeAnimations();
+            }
+
+            /**
+             * Start live clock
+             */
+            startLiveClock() {
+                this.updateClock();
+                this.clockInterval = setInterval(() => {
+                    this.updateClock();
+                }, 1000);
+            }
+
+            /**
+             * Update live clock display
+             */
+            updateClock() {
+                const now = new Date();
+                const timeElement = document.getElementById('current-time');
+                const dateElement = document.getElementById('current-date');
+                
+                if (timeElement) {
+                    timeElement.textContent = now.toLocaleTimeString('en-IN', {
+                        hour12: false,
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                }
+                
+                if (dateElement) {
+                    dateElement.textContent = now.toLocaleDateString('en-IN', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                }
+            }
+
+            /**
+             * Initialize animations
+             */
+            initializeAnimations() {
+                // Add intersection observer for scroll animations
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('animated-card');
+                            }
+                        });
+                    }, { threshold: 0.1 });
+
+                    // Observe all dashboard cards
+                    document.querySelectorAll('.stat-card, .chart-card, .top-products, .recent-activity, .quick-actions').forEach(card => {
+                        observer.observe(card);
+                    });
+                }
+            }
+
+            /**
+             * Clean up resources
+             */
+            destroy() {
+                if (this.clockInterval) {
+                    clearInterval(this.clockInterval);
+                }
+            }
+        }
+
+        // Loading Screen Management
+        class LoadingManager {
+            constructor() {
+                this.loadingScreen = document.getElementById('loadingScreen');
+                this.mainContent = document.getElementById('mainContent');
+                this.loadingDuration = 4500; // 4.5 seconds
+            }
+
+            /**
+             * Initialize loading screen
+             */
+            init() {
+                // Show loading screen initially
+                this.loadingScreen.classList.remove('hidden');
+                this.mainContent.classList.remove('visible');
+                
+                // Start the loading sequence
+                this.startLoadingSequence();
+            }
+
+            /**
+             * Start loading sequence
+             */
+            startLoadingSequence() {
+                // Simulate loading process
+                setTimeout(() => {
+                    this.hideLoadingScreen();
+                }, this.loadingDuration);
+            }
+
+            /**
+             * Hide loading screen and show main content
+             */
+            hideLoadingScreen() {
+                // Add hidden class to loading screen
+                this.loadingScreen.classList.add('hidden');
+                
+                // Show main content
+                this.mainContent.classList.add('visible');
+                
+                // Remove loading screen from DOM after transition
+                setTimeout(() => {
+                    if (this.loadingScreen.parentNode) {
+                        this.loadingScreen.parentNode.removeChild(this.loadingScreen);
+                    }
+                }, 1000);
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Start loading screen
+            window.loadingManager = new LoadingManager();
+            window.loadingManager.init();
+            
+            // Initialize enhanced dashboard
+            window.enhancedDashboard = new EnhancedDashboard();
+            
+            // Start dashboard after loading screen
+            setTimeout(() => {
+                window.enhancedDashboard.init();
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

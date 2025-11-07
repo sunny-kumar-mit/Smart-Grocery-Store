@@ -1,0 +1,11 @@
+{
+  "taxPercent": 5.0,
+  "currency": "INR",
+  "dateFormat": "YYYY-MM-DD",
+  "receiptHeader": "Smart Grocery Store",
+  "lowStockSound": false,
+  "theme": "light",
+  "autoSave": true,
+  "printReceipt": true,
+  "barcodeScanner": false
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "restock_001",
+    "date": "2024-01-15T09:00:00.000Z",
+    "supplier": "Local Distributor",
+    "items": [
+      {
+        "productId": "prod_005",
+        "name": "Farm Fresh Eggs",
+        "sku": "EGG_FARM_DZ",
+        "quantity": 20,
+        "currentStock": 4,
+        "newStock": 24
+      },
+      {
+        "productId": "prod_010",
+        "name": "Nescafe Classic",
+        "sku": "COFFEE_NES_200G",
+        "quantity": 10,
+        "currentStock": 3,
+        "newStock": 13
+      }
+    ],
+    "totalQuantity": 30,
+    "notes": "Regular weekly restock",
+    "status": "completed"
+  }
+]
